@@ -1,0 +1,9 @@
+﻿using System;
+
+namespace Concurso.FGV.Dominio.Repositorios
+{
+    public interface IConcursoRepositorio
+    {
+        Concurso? ObterPorId(int id);
+    }
+}
