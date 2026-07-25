@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Concurso.FGV.Data/Concurso.FGV.Data.csproj" />
+  <Project Path="src/Concurso.FGV.Dominio/Concurso.FGV.Dominio.csproj" />
+</Solution>
