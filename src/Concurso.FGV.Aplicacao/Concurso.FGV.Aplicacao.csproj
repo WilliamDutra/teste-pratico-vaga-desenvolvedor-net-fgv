@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Inscricao\InscricaoCommandHandler.cs~RF3bbab00.TMP" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Concurso.FGV.Abstractions\Concurso.FGV.Abstractions.csproj" />
     <ProjectReference Include="..\Concurso.FGV.Dominio\Concurso.FGV.Dominio.csproj" />
   </ItemGroup>

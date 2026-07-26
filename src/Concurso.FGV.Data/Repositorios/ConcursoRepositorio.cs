@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore;
 using Concurso.FGV.Dominio.Repositorios;
+using Concurso.FGV.Dominio;
 
 namespace Concurso.FGV.Data.Repositorios
 {
@@ -23,6 +24,13 @@ namespace Concurso.FGV.Data.Repositorios
         {
             return _dbContext.Concursos.AsNoTracking()
                                         .ToList();
+        }
+
+        public void Inscrever(int concursoId, int candidatoId) 
+        { 
+            var inscricao = Inscricao.Criar(candidatoId, concursoId);
+            _dbContext.Inscricoes.Add(inscricao);
+            _dbContext.SaveChanges();
         }
     }
 }

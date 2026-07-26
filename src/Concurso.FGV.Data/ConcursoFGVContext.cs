@@ -10,6 +10,8 @@ namespace Concurso.FGV.Data
 
         public DbSet<Usuario> Usuarios { get; set; }
 
+        public DbSet<Inscricao> Inscricoes { get; set; }
+
 
         public ConcursoFGVContext(DbContextOptions<ConcursoFGVContext> options) : base(options)
         {
@@ -21,6 +23,7 @@ namespace Concurso.FGV.Data
             modelBuilder.ApplyConfiguration(new UsuarioMap());
             modelBuilder.ApplyConfiguration(new ConcursoMap());
             modelBuilder.ApplyConfiguration(new EnderecoMap());
+            modelBuilder.ApplyConfiguration(new InscricaoMap());
         }
 
     }

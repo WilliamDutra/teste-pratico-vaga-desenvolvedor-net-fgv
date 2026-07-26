@@ -7,5 +7,7 @@ namespace Concurso.FGV.Dominio.Repositorios
         Concurso? ObterPorId(int id);
 
         List<Concurso> ObterTodos();
+
+        void Inscrever(int usuarioId,  int concursoId);
     }
 }

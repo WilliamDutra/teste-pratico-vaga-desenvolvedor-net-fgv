@@ -10,30 +10,33 @@ namespace Concurso.FGV.Data.Mappings
         public void Configure(EntityTypeBuilder<Usuario> builder)
         {
             builder
+                .ToTable("tb_usuario");
+
+            builder
                 .HasKey(u => u.Id);
 
             builder
                 .Property(u => u.Id)
-                .HasColumnName("ID_USUARIO");
+                .HasColumnName("id_usuario");
 
             builder
                 .Property(u => u.Nome)
-                .HasColumnName("NOME")
+                .HasColumnName("nome")
                 .HasMaxLength(100);
 
             builder
                 .Property(u => u.Cpf)
-                .HasColumnName("CPF")
+                .HasColumnName("cpf")
                 .HasMaxLength(11);
 
             builder
                 .Property(u => u.Email)
-                .HasColumnName("EMAIL")
+                .HasColumnName("email")
                 .HasMaxLength(30);
 
             builder
                 .Property(u => u.DataNascimento)
-                .HasColumnName("DT_NASCIMENTO");
+                .HasColumnName("dt_nascimento");
                 
         }
     }

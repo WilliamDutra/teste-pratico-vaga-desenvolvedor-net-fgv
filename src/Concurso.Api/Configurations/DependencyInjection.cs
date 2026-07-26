@@ -9,6 +9,7 @@ namespace Concurso.Api.Configurations
         public static IServiceCollection AddRepositorios(this IServiceCollection services)
         {
             services.AddScoped<IConcursoRepositorio, ConcursoRepositorio>();
+            services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
             return services;
         }
 

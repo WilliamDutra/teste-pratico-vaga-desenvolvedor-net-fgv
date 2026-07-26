@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="src/Concurso.Api/Concurso.Api.csproj" />
+  <Project Path="src/Concurso.FGV.Abstractions/Concurso.FGV.Abstractions.csproj" Id="12af2445-9330-44ce-a105-63fd51622954" />
+  <Project Path="src/Concurso.FGV.Aplicacao/Concurso.FGV.Aplicacao.csproj" Id="a828623a-51e5-4a6e-8b2d-9239c9a3a7ee" />
   <Project Path="src/Concurso.FGV.Data/Concurso.FGV.Data.csproj" />
   <Project Path="src/Concurso.FGV.Dominio/Concurso.FGV.Dominio.csproj" />
 </Solution>

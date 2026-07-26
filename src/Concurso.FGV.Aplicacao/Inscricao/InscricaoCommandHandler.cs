@@ -8,9 +8,12 @@ namespace Concurso.FGV.Aplicacao.Inscricao
     {
         private readonly IConcursoRepositorio _concursoRepositorio;
 
-        public InscricaoCommandHandler(IConcursoRepositorio concursoRepositorio)
+        private readonly IUsuarioRepositorio _usuarioRepositorio;
+
+        public InscricaoCommandHandler(IConcursoRepositorio concursoRepositorio, IUsuarioRepositorio usuarioRepositorio)
         {
             _concursoRepositorio = concursoRepositorio;
+            _usuarioRepositorio = usuarioRepositorio;
         }
 
         public CommandResult Handle(InscricaoCommand command)
@@ -20,14 +23,31 @@ namespace Concurso.FGV.Aplicacao.Inscricao
             if (!command.IsValid)
                 return new CommandResult(false, string.Join(",", command.Erros.ToArray()));
 
-            var concursoSelecionado = _concursoRepositorio.ObterPorId(command.ConcursoId);
+            try
+            {
 
-            if (concursoSelecionado == null)
-                return new CommandResult(false, "O concurso escolhido não existe em nossa base de dados!");
+                var concursoSelecionado = _concursoRepositorio.ObterPorId(command.ConcursoId);
 
-            
+                if (concursoSelecionado == null)
+                    return new CommandResult(false, "O concurso escolhido não existe em nossa base de dados!");
 
-            return new CommandResult(true, "Inscrição realizada com sucesso!");
+                var candidato = _usuarioRepositorio.ObterPorId(command.CandidatoId);
+
+                if (candidato == null)
+                    return new CommandResult(false, "O candidato selecionado não existe!");
+
+                var inscricao = new FGV.Dominio.Inscricao();
+                inscricao.Inscrever(concursoSelecionado, candidato);
+
+                _concursoRepositorio.Inscrever(concursoSelecionado.Id, candidato.Id);
+
+                return new CommandResult(true, "Inscrição realizada com sucesso!");
+            }
+            catch (Exception ex)
+            {
+                return new CommandResult(false, ex.Message);
+            }
+
         }
     }
 }
