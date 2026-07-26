@@ -4,4 +4,5 @@
   <Project Path="src/Concurso.FGV.Aplicacao/Concurso.FGV.Aplicacao.csproj" Id="a828623a-51e5-4a6e-8b2d-9239c9a3a7ee" />
   <Project Path="src/Concurso.FGV.Data/Concurso.FGV.Data.csproj" />
   <Project Path="src/Concurso.FGV.Dominio/Concurso.FGV.Dominio.csproj" />
+  <Project Path="src/Concurso.FGV.Teste/Concurso.FGV.Teste.csproj" Id="73a451d9-e25f-4f75-b3a9-f9d712419984" />
 </Solution>
