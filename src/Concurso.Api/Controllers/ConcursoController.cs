@@ -1,4 +1,5 @@
-﻿using Concurso.FGV.Dominio.Repositorios;
+﻿using Concurso.FGV.Aplicacao.Inscricao;
+using Concurso.FGV.Dominio.Repositorios;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,9 +11,12 @@ namespace Concurso.Api.Controllers
     {
         private IConcursoRepositorio _concursoRepositorio;
 
-        public ConcursoController(IConcursoRepositorio concursoRepositorio)
+        private IInscricaoCommand _inscricaoCommand;
+
+        public ConcursoController(IConcursoRepositorio concursoRepositorio, IInscricaoCommand inscricaoCommand)
         {
             _concursoRepositorio = concursoRepositorio;
+            _inscricaoCommand = inscricaoCommand;
         }
 
         [HttpGet]
@@ -20,5 +24,17 @@ namespace Concurso.Api.Controllers
         {
             return Ok(_concursoRepositorio.ObterTodos());   
         }
+
+        [HttpPost]
+        public IActionResult Inscrever(InscricaoCommand command)
+        {
+            var resultado = _inscricaoCommand.Handle(command);
+
+            if (!resultado.Success)
+                return BadRequest(resultado);
+
+            return Ok(resultado);
+        }
+
     }
 }

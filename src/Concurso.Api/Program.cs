@@ -15,6 +15,7 @@ namespace Concurso.Api
             // Add services to the container.
             builder.Services.AddControllers();
             builder.Services.AddRepositorios();
+            builder.Services.AddHandlers();
             builder.Services.AddDbContext<ConcursoFGVContext>(options => options.UseNpgsql(connectionString));
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

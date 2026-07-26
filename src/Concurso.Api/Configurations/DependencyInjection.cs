@@ -1,4 +1,5 @@
-﻿using Concurso.FGV.Data.Repositorios;
+﻿using Concurso.FGV.Aplicacao.Inscricao;
+using Concurso.FGV.Data.Repositorios;
 using Concurso.FGV.Dominio.Repositorios;
 
 namespace Concurso.Api.Configurations
@@ -8,6 +9,12 @@ namespace Concurso.Api.Configurations
         public static IServiceCollection AddRepositorios(this IServiceCollection services)
         {
             services.AddScoped<IConcursoRepositorio, ConcursoRepositorio>();
+            return services;
+        }
+
+        public static IServiceCollection AddHandlers(this IServiceCollection services)
+        {
+            services.AddScoped<IInscricaoCommand, InscricaoCommandHandler>();
             return services;
         }
     }

@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Concurso.FGV.Aplicacao\Concurso.FGV.Aplicacao.csproj" />
     <ProjectReference Include="..\Concurso.FGV.Data\Concurso.FGV.Data.csproj" />
   </ItemGroup>
 
