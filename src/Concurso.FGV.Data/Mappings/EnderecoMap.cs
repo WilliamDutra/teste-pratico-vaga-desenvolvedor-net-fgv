@@ -10,22 +10,22 @@ namespace Concurso.FGV.Data.Mappings
         public void Configure(EntityTypeBuilder<Endereco> builder)
         {
             builder
-                .ToTable("TB_ENDERECO");
+                .ToTable("tb_endereco");
 
             builder
                 .HasKey(e => e.Id);
 
             builder
                 .Property(e => e.Id)
-                .HasColumnName("ENDERECO_ID");
+                .HasColumnName("endereco_id");
 
             builder
                 .Property(e => e.Numero)
-                .HasColumnName("NUMERO");
+                .HasColumnName("numero");
 
             builder
                 .Property(e => e.Complemento)
-                .HasColumnName("COMPLEMENTO");
+                .HasColumnName("complemento");
         }
     }
 }

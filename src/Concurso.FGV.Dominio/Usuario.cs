@@ -14,6 +14,9 @@ namespace Concurso.FGV.Dominio
 
         public string Email { get; private set; }
 
+        // Configuração do EF
+        public Usuario() { }
+
         private Usuario(int id, string nome, string cpf, DateTime dataNascimento, string email)
         {
             Id = id;

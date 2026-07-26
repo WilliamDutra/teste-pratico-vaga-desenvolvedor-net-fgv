@@ -1,4 +1,5 @@
 ﻿using System;
+using Concurso.FGV.Dominio;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -9,32 +10,36 @@ namespace Concurso.FGV.Data.Mappings
         public void Configure(EntityTypeBuilder<Dominio.Concurso> builder)
         {
             builder
-                .ToTable("TB_CONCURSO");
+                .ToTable("tb_concurso");
 
             builder
                 .HasKey(c => c.Id);
 
             builder
                 .Property(c => c.Id)
-                .HasColumnName("ID_CONCURSO");
+                .HasColumnName("id_concurso");
 
             builder
                 .Property(c => c.Nome)
-                .HasColumnName("NOME")
+                .HasColumnName("nome")
                 .HasMaxLength(100);
 
             builder
                 .Property(c => c.DataAbertura)
-                .HasColumnName("DT_ABERTURA");
+                .HasColumnName("dt_abertura");
 
             builder
                 .Property(c => c.DataFechamento)
-                .HasColumnName("DT_FECHAMENTO");
+                .HasColumnName("dt_fechamento");
 
             builder
-                .Property(c => c.Endereco.Id)
-                .HasColumnName("ENDERECO_ID");
-
+                .Property(c => c.EnderecoId)
+                .HasColumnName("endereco_id");
+           
+            builder
+                .HasOne(c => c.Endereco)
+                .WithOne()
+                .HasForeignKey<Concurso.FGV.Dominio.Concurso>(c => c.EnderecoId);
         }
     }
 }

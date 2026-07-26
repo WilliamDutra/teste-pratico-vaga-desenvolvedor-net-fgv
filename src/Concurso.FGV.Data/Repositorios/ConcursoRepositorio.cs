@@ -18,5 +18,11 @@ namespace Concurso.FGV.Data.Repositorios
             return _dbContext.Concursos.AsNoTracking()
                                        .FirstOrDefault(c => c.Id == id);
         }
+
+        public List<Concurso.FGV.Dominio.Concurso> ObterTodos()
+        {
+            return _dbContext.Concursos.AsNoTracking()
+                                        .ToList();
+        }
     }
 }

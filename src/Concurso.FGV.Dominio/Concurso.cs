@@ -12,7 +12,12 @@ namespace Concurso.FGV.Dominio
 
         public DateTime DataFechamento { get; private set; }
 
+        public int EnderecoId { get; private set; }
+
         public Endereco Endereco { get; private set; }
+
+        // Configuração do EF
+        public Concurso() { }
 
         private Concurso(int id, string nome, DateTime dataAbertura, DateTime dataFechamento, Endereco endereco)
         {

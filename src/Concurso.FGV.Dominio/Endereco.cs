@@ -12,6 +12,9 @@ namespace Concurso.FGV.Dominio
 
         public string Complemento { get; private set; }
 
+        // Configuração do EF
+        public Endereco() { }
+
         private Endereco(int id, string logradouro, string numero, string complemento)
         {
             Id = id;
