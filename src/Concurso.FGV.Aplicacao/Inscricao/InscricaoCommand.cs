@@ -13,8 +13,6 @@ namespace Concurso.FGV.Aplicacao.Inscricao
 
         public string Cpf { get; set; } = string.Empty;
 
-        public int CandidatoId { get; set; }
-
         public int ConcursoId { get; set; }
 
         public override void Validar()

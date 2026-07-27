@@ -21,5 +21,11 @@ namespace Concurso.FGV.Data.Repositorios
             return _dbContext.Usuarios.AsNoTracking()
                 .FirstOrDefault(e => e.Id == id);
         }
+
+        public Usuario? ObterPorEmail(string email)
+        {
+            return _dbContext.Usuarios.AsNoTracking()
+                                    .FirstOrDefault(e => e.Email.Equals(email));
+        }
     }
 }

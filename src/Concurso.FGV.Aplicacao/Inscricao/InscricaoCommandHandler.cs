@@ -1,6 +1,8 @@
 ﻿using System;
 using Concurso.FGV.Abstractions;
+using Concurso.FGV.Dominio;
 using Concurso.FGV.Dominio.Repositorios;
+using NetDevPack.Brasil.Documentos;
 
 namespace Concurso.FGV.Aplicacao.Inscricao
 {
@@ -31,10 +33,12 @@ namespace Concurso.FGV.Aplicacao.Inscricao
                 if (concursoSelecionado == null)
                     return new CommandResult(false, "O concurso escolhido não existe em nossa base de dados!");
 
-                var candidato = _usuarioRepositorio.ObterPorId(command.CandidatoId);
+                var cpfValido = new Cpf(command.Cpf);
+
+                var candidato = _usuarioRepositorio.ObterPorEmail(command.Email);
 
                 if (candidato == null)
-                    return new CommandResult(false, "O candidato selecionado não existe!");
+                    return new CommandResult(false, "O candidato selecionado possui cadastro!");
 
                 var inscricao = new FGV.Dominio.Inscricao();
                 inscricao.Inscrever(concursoSelecionado, candidato);

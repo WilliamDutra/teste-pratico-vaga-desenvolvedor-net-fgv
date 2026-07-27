@@ -5,7 +5,7 @@ using Moq;
 namespace Concurso.FGV.Teste
 {
     [TestClass]
-    public sealed class Test1
+    public sealed class InscricaoTeste
     {
         [TestMethod]
         public void Deve_inscrever_candidato_com_sucesso()
@@ -18,17 +18,15 @@ namespace Concurso.FGV.Teste
 
             var usuarioFake = Concurso.FGV.Dominio.Usuario.Criar("Jonh Doe", "jonhdoe@email.com", "1234567891011", DateTime.Parse("1985-07-26"));
             var usuarioRepositorio = new Mock<IUsuarioRepositorio>();
-            usuarioRepositorio.Setup(setup => setup.ObterPorId(1))
+            usuarioRepositorio.Setup(setup => setup.ObterPorEmail("jonhdoe@email.com"))
                               .Returns(usuarioFake);
 
             // Arrange
             var inscricaoCommand = new InscricaoCommand();
             inscricaoCommand.ConcursoId = 2;
-            inscricaoCommand.CandidatoId = 1;
             inscricaoCommand.Email = "jonhdoe@email.com";
-            inscricaoCommand.Cpf = "123467891011";
+            inscricaoCommand.Cpf = "28418325038";
             inscricaoCommand.Nome = "Jonh Doe";
-
 
             // Act
             IInscricaoCommand inscricaoCommandHandler = new InscricaoCommandHandler(concursoRepositorio.Object, usuarioRepositorio.Object);
