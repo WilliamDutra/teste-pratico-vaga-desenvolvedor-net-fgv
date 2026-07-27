@@ -49,4 +49,4 @@ Na raiz do projeto existe um `docker-compose.yml`, então basta rodar o comando.
 `docker compose up -d --build`
 
 ### Observação
-O usuário previamente cadastrado é o jonhdoe@email.com com o cpf .... é o usuário para realizar os testes
+O usuário previamente cadastrado é o jonhdoe@email.com com o cpf 28418325038 é o usuário para realizar os testes
